@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="DATA_ANALYSER/DATA_ANALYSER.vcxproj" />
+  <Project Path="DATA_ANALYSER/DATA_ANALYSER.vcxproj" Id="e2b124cd-8da0-47ed-b7d6-b729a98aac7c" />
 </Solution>

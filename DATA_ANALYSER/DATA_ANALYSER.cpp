@@ -1,22 +1,24 @@
-﻿#include <iostream>
-#include <fstream>
-#include <string>
+﻿#include "parser.h"
+#include <iostream>
+#include <exception>
 
 int main() {
     const std::string filename = "data.csv";
-    std::ifstream file(filename);
 
-    if (!file.is_open()) {
-        std::cerr << "Error: could not open file '" << filename << "'\n";
-        return 1;
+    try {
+        ParseResult data = parseCsvFile(filename);
+
+        std::cout << "\n--- Parsing Summary ---\n";
+        std::cout << "Valid records: " << data.records.size() << '\n';
+        std::cout << "Skipped lines: " << data.skippedLines << "\n\n";
+
+        for (const auto& rec : data.records) {
+            std::cout << "Category: " << rec.category << " | Value: " << rec.value << '\n';
+        }
     }
-
-    std::string line;
-    int lineNumber = 0;
-
-    while (std::getline(file, line)) {
-        ++lineNumber;
-        std::cout << lineNumber << ": " << line << '\n';
+    catch (const std::exception& ex) {
+        std::cerr << "Fatal error: " << ex.what() << '\n';
+        return 1;
     }
 
     return 0;
