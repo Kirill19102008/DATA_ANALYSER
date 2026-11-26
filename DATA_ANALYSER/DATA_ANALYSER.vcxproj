@@ -142,6 +142,7 @@
     <ClCompile Include="analytics.cpp" />
     <ClCompile Include="DATA_ANALYSER.cpp" />
     <ClCompile Include="parser.cpp" />
+    <ClCompile Include="report.cpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="data.csv" />
@@ -150,6 +151,7 @@
     <ClInclude Include="analytics.h" />
     <ClInclude Include="parser.h" />
     <ClInclude Include="models.h" />
+    <ClInclude Include="report.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

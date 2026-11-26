@@ -1,13 +1,15 @@
 ﻿#include "parser.h"
 #include "analytics.h"
+#include "report.h"
 #include <iostream>
 #include <exception>
 
 int main() {
-    const std::string filename = "data.csv";
+    const std::string inputFilename = "data.csv";
+    const std::string reportFilename = "report.txt";
 
     try {
-        ParseResult data = parseCsvFile(filename);
+        ParseResult data = parseCsvFile(inputFilename);
 
         std::cout << "\n--- Parsing Summary ---\n";
         std::cout << "Valid records: " << data.records.size() << '\n';
@@ -19,6 +21,7 @@ int main() {
         }
 
         AnalyticsSummary stats = calculateAnalytics(data.records);
+        sortByValue(data.records, true);
 
         std::cout << "\n--- Statistics ---\n";
         std::cout << "Total: " << stats.total << '\n';
@@ -31,12 +34,13 @@ int main() {
             std::cout << category << ": " << sum << '\n';
         }
 
-        sortByValue(data.records, true);
-
         std::cout << "\n--- Sorted by Value (Desc) ---\n";
         for (const auto& rec : data.records) {
             std::cout << rec.category << " | " << rec.value << '\n';
         }
+
+        writeReportToFile(reportFilename, inputFilename, data, stats, data.records);
+        std::cout << "\nReport saved to '" << reportFilename << "'\n";
     }
     catch (const std::exception& ex) {
         std::cerr << "Fatal error: " << ex.what() << '\n';
