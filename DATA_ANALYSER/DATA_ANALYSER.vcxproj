@@ -139,6 +139,7 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="analytics.cpp" />
     <ClCompile Include="DATA_ANALYSER.cpp" />
     <ClCompile Include="parser.cpp" />
   </ItemGroup>
@@ -146,6 +147,7 @@
     <None Include="data.csv" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="analytics.h" />
     <ClInclude Include="parser.h" />
     <ClInclude Include="models.h" />
   </ItemGroup>
